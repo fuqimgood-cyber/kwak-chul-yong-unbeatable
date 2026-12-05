@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>곽철용 오목</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>곽철용 오목</h1>
+            <p id="status">당신의 차례입니다</p>
+        </header>
+
+        <div id="board-container">
+            <canvas id="board"></canvas>
+        </div>
+
+        <div id="info">
+            <div class="info-row">
+                <span id="stone-count">흑: 0 | 백: 0</span>
+                <span id="turn-indicator">● 흑 차례</span>
+            </div>
+        </div>
+
+        <div id="controls">
+            <button id="btn-new" onclick="newGame()">새 게임</button>
+            <button id="btn-undo" onclick="undoMove()">무르기</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
