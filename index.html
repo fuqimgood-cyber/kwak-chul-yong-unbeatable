@@ -7,27 +7,104 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="app">
-        <header>
-            <h1>곽철용 오목</h1>
-            <p id="status">당신의 차례입니다</p>
-        </header>
+
+    <!-- 입장 화면 -->
+    <div id="entry-screen" class="screen active">
+        <div class="entry-content">
+            <div class="entry-image">
+                <img src="images/entry.png" alt="짝귀" class="entry-photo">
+                <p class="entry-quote">"니 내한테 안돼 더 배워와."</p>
+            </div>
+
+            <div class="title-art">
+                <h1>곽<span class="red">철</span>용</h1>
+                <p class="subtitle">오목의 신이 될 수 있는가</p>
+            </div>
+
+            <div class="consent-box">
+                <label class="check-item">
+                    <input type="checkbox" id="chk1">
+                    <span>나는 <strong>박준성</strong>이 맞다</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="chk2">
+                    <span>짝귀한테 패배 시 <strong>이마구래 판단 1대</strong> 맞을 것에 동의한다</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="chk3">
+                    <span><strong>렌주룰</strong> 적용, 박준성은 반드시 <strong>흑</strong>임을 인지한다</span>
+                </label>
+                <p class="rule-detail">3-3, 4-4, 장목(6목 이상) 금수 적용</p>
+            </div>
+
+            <button id="btn-enter" class="btn-main" disabled onclick="enterGame()">입장</button>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="player-info left">
+                <span class="stone black-stone"></span>
+                <span>박준성</span>
+            </div>
+            <div id="stage-label" class="stage-text">STAGE 1</div>
+            <div class="player-info right">
+                <span>짝귀</span>
+                <span class="stone white-stone"></span>
+            </div>
+        </div>
+
+        <div id="status-bar">
+            <span id="game-status">박준성의 차례</span>
+        </div>
 
         <div id="board-container">
             <canvas id="board"></canvas>
         </div>
 
-        <div id="info">
-            <div class="info-row">
-                <span id="stone-count">흑: 0 | 백: 0</span>
-                <span id="turn-indicator">● 흑 차례</span>
-            </div>
+        <div id="game-info">
+            <span id="stone-count">흑: 0 | 백: 0</span>
+            <span id="win-count">0승 0패</span>
         </div>
 
-        <div id="controls">
-            <button id="btn-new" onclick="newGame()">새 게임</button>
-            <button id="btn-undo" onclick="undoMove()">무르기</button>
+        <div class="confirm-area bottom">
+            <button id="btn-confirm-tutorial" class="btn-confirm black-confirm" disabled onclick="tutorialConfirm()">
+                <span class="stone black-stone"></span> 착수
+            </button>
         </div>
+    </div>
+
+    <!-- 히든 관리자 화면 -->
+    <div id="admin-screen" class="screen">
+        <!-- 짝귀(백) 착수 버튼 — 위쪽 -->
+        <div class="confirm-area top">
+            <button id="btn-confirm-white" class="btn-confirm white-confirm" disabled onclick="adminConfirmWhite()">
+                <span class="stone white-stone"></span> 착수 (짝귀)
+            </button>
+        </div>
+
+        <div id="admin-status-bar">
+            <span id="admin-status">박준성의 차례</span>
+        </div>
+
+        <div id="admin-board-container">
+            <canvas id="admin-board"></canvas>
+        </div>
+
+        <div id="admin-info">
+            <span id="admin-stone-count">흑: 0 | 백: 0</span>
+            <span id="admin-win-count">0승 0패</span>
+        </div>
+
+        <!-- 박준성(흑) 착수 버튼 — 아래쪽 -->
+        <div class="confirm-area bottom">
+            <button id="btn-confirm-black" class="btn-confirm black-confirm" disabled onclick="adminConfirmBlack()">
+                <span class="stone black-stone"></span> 착수 (박준성)
+            </button>
+        </div>
+
+        <div id="admin-controls"></div>
     </div>
 
     <script src="game.js"></script>

@@ -3,10 +3,11 @@
     padding: 0;
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
+    user-select: none;
 }
 
 body {
-    background: #1a1a2e;
+    background: #0a0a0f;
     color: #eee;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     overflow: hidden;
@@ -15,98 +16,362 @@ body {
     justify-content: center;
 }
 
-#app {
+.screen {
+    display: none;
     width: 100%;
     max-width: 500px;
     height: 100dvh;
+    flex-direction: column;
+    align-items: center;
+}
+.screen.active {
+    display: flex;
+}
+
+/* ===== 입장 화면 ===== */
+.entry-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    gap: 32px;
+}
+
+/* ===== 입장 이미지 ===== */
+.entry-image {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 12px;
+    gap: 12px;
+}
+.entry-photo {
+    width: 70%;
+    max-width: 280px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(233, 69, 96, 0.3);
+}
+.entry-quote {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #e94560;
+    text-shadow: 0 0 10px rgba(233, 69, 96, 0.4);
+    letter-spacing: 1px;
 }
 
-header {
+.title-art h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 12px;
     text-align: center;
-    margin-bottom: 8px;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(233, 69, 96, 0.5);
+}
+.title-art .red {
+    color: #e94560;
+}
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    letter-spacing: 2px;
 }
 
-header h1 {
-    font-size: 1.4rem;
+.consent-box {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(233, 69, 96, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.4;
+}
+.check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: #e94560;
+    flex-shrink: 0;
+}
+.check-item strong {
     color: #e94560;
 }
 
-#status {
-    font-size: 0.95rem;
-    color: #aaa;
-    margin-top: 4px;
-    min-height: 1.4em;
+.rule-detail {
+    font-size: 0.8rem;
+    color: #666;
+    text-align: center;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255,255,255,0.05);
 }
 
-#board-container {
+/* ===== 버튼 ===== */
+.btn-main {
+    width: 100%;
+    max-width: 300px;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: #e94560;
+    color: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 2px;
+}
+.btn-main:disabled {
+    background: #333;
+    color: #666;
+    cursor: not-allowed;
+}
+.btn-main:not(:disabled):active {
+    transform: scale(0.95);
+    background: #c73550;
+}
+
+.btn-sub {
+    flex: 1;
+    padding: 14px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+}
+.btn-sub:active {
+    background: #1a1a1a;
+}
+
+.btn-exit {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border: 1px solid #e94560;
+    border-radius: 8px;
+    background: transparent;
+    color: #e94560;
+    cursor: pointer;
+}
+
+/* ===== 게임 화면 ===== */
+.game-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.stone {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.black-stone {
+    background: radial-gradient(circle at 35% 35%, #555, #111);
+    border: 1px solid #333;
+}
+.white-stone {
+    background: radial-gradient(circle at 35% 35%, #fff, #ccc);
+    border: 1px solid #aaa;
+}
+
+.stage-text {
+    font-size: 0.8rem;
+    color: #666;
+    letter-spacing: 3px;
+    cursor: default;
+}
+.admin-label {
+    color: #e94560;
+    font-weight: bold;
+}
+
+#status-bar, #admin-status-bar {
+    text-align: center;
+    padding: 4px;
+    font-size: 0.85rem;
+    color: #aaa;
+    min-height: 1.8em;
+}
+
+#board-container, #admin-board-container {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
+    padding: 0 4px;
+    min-height: 0;
 }
 
-#board {
+#board, #admin-board {
     background: #c8a85a;
     border-radius: 4px;
     touch-action: none;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
 }
 
-#info {
+#game-info, #admin-info {
     width: 100%;
-    padding: 8px 0;
-}
-
-.info-row {
+    padding: 4px 16px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 0.9rem;
-    color: #ccc;
+    font-size: 0.8rem;
+    color: #777;
 }
 
-#turn-indicator {
-    font-weight: bold;
-}
-
-#controls {
+#controls, #admin-controls {
     display: flex;
-    gap: 12px;
-    padding: 8px 0 16px;
+    gap: 10px;
+    padding: 4px 16px 8px;
     width: 100%;
 }
 
-#controls button {
-    flex: 1;
-    padding: 14px;
-    font-size: 1rem;
-    font-weight: bold;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform 0.1s;
+/* ===== 착수 버튼 (관리자 모드) ===== */
+.confirm-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 6px 16px;
 }
 
-#controls button:active {
+.btn-confirm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 2px solid #333;
+    border-radius: 10px;
+    background: #1a1a1a;
+    color: #666;
+    cursor: not-allowed;
+    transition: all 0.2s;
+}
+.btn-confirm:not(:disabled) {
+    cursor: pointer;
+}
+.btn-confirm .stone {
+    width: 14px;
+    height: 14px;
+}
+
+.black-confirm:not(:disabled) {
+    border-color: #e94560;
+    background: linear-gradient(135deg, #1a0a0e, #2a1015);
+    color: #e94560;
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+}
+.black-confirm:not(:disabled):active {
     transform: scale(0.95);
 }
 
-#btn-new {
-    background: #e94560;
-    color: white;
+.white-confirm:not(:disabled) {
+    border-color: #4ecdc4;
+    background: linear-gradient(135deg, #0a1a18, #102a25);
+    color: #4ecdc4;
+    box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+}
+.white-confirm:not(:disabled):active {
+    transform: scale(0.95);
 }
 
-#btn-undo {
-    background: #333;
-    color: #ccc;
+/* ===== 패배 조롱 모달 ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+.modal-overlay.active {
+    display: flex;
 }
 
-@media (max-height: 600px) {
-    header h1 { font-size: 1.1rem; }
-    #controls button { padding: 10px; }
+.modal-content {
+    text-align: center;
+    padding: 32px;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content .taunt-text {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #e94560;
+    margin-bottom: 16px;
+    text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+}
+
+.modal-content .taunt-sub {
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 24px;
+}
+
+.modal-content .taunt-media {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.modal-content .btn-main {
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+/* ===== 승리 모달 ===== */
+.modal-content .win-text {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #4ecdc4;
+    margin-bottom: 16px;
+}
+
+/* ===== 초록색 추천 표시 (관리자 모드) ===== */
+.recommend-pulse {
+    animation: pulse-green 1s infinite;
+}
+@keyframes pulse-green {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* ===== 반응형 ===== */
+@media (max-height: 650px) {
+    .title-art h1 { font-size: 2.5rem; }
+    .consent-box { padding: 14px; gap: 12px; }
+    .btn-main { padding: 12px; }
+    .game-header { padding: 6px 12px; }
+    #controls, #admin-controls { padding: 6px 12px 12px; }
 }
